@@ -1,0 +1,2213 @@
+{
+  "entities": {
+    "SystemDeveloperSecret": {
+      "title": "SystemDeveloperSecret",
+      "description": "Private developer credentials hash (ID + password hash) protecting the hidden developer console.",
+      "type": "object",
+      "properties": {
+        "developerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the application developer."
+        },
+        "developerIdHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hex digest of the developer login ID."
+        },
+        "secretKeyHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hex digest of the private developer password."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "developerUid",
+        "developerIdHash",
+        "secretKeyHash",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SystemBillingConfig": {
+      "title": "SystemBillingConfig",
+      "description": "Developer-configured PIX key and monthly subscription fee for renewing the 30-day access key.",
+      "type": "object",
+      "properties": {
+        "pixKeyType": {
+          "type": "string",
+          "enum": ["cpf_cnpj", "email", "phone", "random"],
+          "description": "Type of PIX key registered by the developer."
+        },
+        "pixKey": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140,
+          "description": "PIX key value configured by the developer."
+        },
+        "beneficiaryName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "PIX recipient display name."
+        },
+        "monthlyPriceCents": {
+          "type": "number",
+          "description": "Monthly subscription price in BRL cents."
+        },
+        "defaultExpirationDays": {
+          "type": "number",
+          "description": "Default key expiration period in days managed by the developer."
+        },
+        "stripePaymentLinkUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240,
+          "pattern": "^(|https://(buy|checkout)\\.stripe\\.com/.+)$",
+          "description": "Stripe Payment Link URL configured by the developer."
+        },
+        "pixReminderInstruction": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 280,
+          "description": "Optional custom reminder instruction displayed to users when viewing the Pix code."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "pixKeyType",
+        "pixKey",
+        "beneficiaryName",
+        "monthlyPriceCents",
+        "defaultExpirationDays",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SystemPublicPlan": {
+      "title": "SystemPublicPlan",
+      "description": "Public non-PII summary of the developer-configured monthly fee and default key expiration duration.",
+      "type": "object",
+      "properties": {
+        "monthlyPriceCents": {
+          "type": "number",
+          "description": "Monthly subscription price in BRL cents."
+        },
+        "defaultExpirationDays": {
+          "type": "number",
+          "description": "Default key expiration period in days."
+        },
+        "beneficiaryName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Display recipient name without PII."
+        },
+        "pixConfigured": {
+          "type": "boolean",
+          "description": "Whether the developer has configured a PIX key."
+        },
+        "stripePaymentLinkUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240,
+          "pattern": "^(|https://(buy|checkout)\\.stripe\\.com/.+)$",
+          "description": "Public Stripe Payment Link URL configured by the developer."
+        },
+        "pixReminderInstruction": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 280,
+          "description": "Optional custom reminder instruction displayed to users when viewing the Pix code."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "monthlyPriceCents",
+        "defaultExpirationDays",
+        "beneficiaryName",
+        "pixConfigured",
+        "updatedAt"
+      ]
+    },
+    "School": {
+      "title": "School",
+      "description": "Registered school tenant record with institutional details, admin credentials, license state, and live operational metrics.",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "inepCode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "cnpj": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "city": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 4
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "contactEmail": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "adminUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "adminName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "adminEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "adminCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roleTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "accessKeyHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "loginPasswordHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "PBKDF2-SHA256 hex digest of the administrator login password."
+        },
+        "loginPasswordSalt": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 32,
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Per-school 128-bit hex salt for administrator login password hashing."
+        },
+        "passwordConfigured": {
+          "type": "boolean",
+          "description": "Whether the administrator has configured a personal login password."
+        },
+        "passwordUpdatedAtIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40,
+          "description": "ISO timestamp when the administrator login password was last set or reset."
+        },
+        "inviteId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "licenseExpiresAtIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "recurringCreditEnabled": {
+          "type": "boolean"
+        },
+        "lastPaymentMethod": {
+          "type": "string",
+          "enum": ["initial_key", "credit_card", "credit_recurring", "debit_card", "pix", "stripe_card", "stripe_subscription"]
+        },
+        "lastPaymentDateIso": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "lastPaymentId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "keyBlocked": {
+          "type": "boolean"
+        },
+        "blockedReason": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "studentsCount": {
+          "type": "number"
+        },
+        "classroomsCount": {
+          "type": "number"
+        },
+        "operatorsCount": {
+          "type": "number"
+        },
+        "criticalStudentsCount": {
+          "type": "number"
+        },
+        "activeBuscaCasesCount": {
+          "type": "number"
+        },
+        "averageAttendance": {
+          "type": "number"
+        },
+        "lastActivityAtIso": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "schoolId",
+        "schoolName",
+        "inepCode",
+        "cnpj",
+        "city",
+        "state",
+        "phone",
+        "contactEmail",
+        "adminUid",
+        "adminName",
+        "adminEmail",
+        "adminCode",
+        "roleTitle",
+        "accessKeyHash",
+        "inviteId",
+        "licenseExpiresAtIso",
+        "recurringCreditEnabled",
+        "lastPaymentMethod",
+        "lastPaymentDateIso",
+        "lastPaymentId",
+        "keyBlocked",
+        "blockedReason",
+        "active",
+        "studentsCount",
+        "classroomsCount",
+        "operatorsCount",
+        "criticalStudentsCount",
+        "activeBuscaCasesCount",
+        "averageAttendance",
+        "lastActivityAtIso",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SchoolMember": {
+      "title": "SchoolMember",
+      "description": "Verified operator or admin membership link scoped to a specific school.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "operatorDocId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "schoolId", "operatorDocId", "email", "updatedAt"]
+    },
+    "BillingPayment": {
+      "title": "BillingPayment",
+      "description": "Immutable monthly or onboarding payment record with bank confirmation and card monitoring metadata.",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "payerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "payerEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "adminCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "amountCents": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["credit_card", "credit_recurring", "debit_card", "pix", "stripe_card", "stripe_subscription"]
+        },
+        "recurringEnabled": {
+          "type": "boolean"
+        },
+        "cardBrand": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 32
+        },
+        "cardHolder": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "cardExpiry": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 8
+        },
+        "cardLast4": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 4
+        },
+        "pixKeyUsed": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 140
+        },
+        "txId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "bankConfirmationCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 48
+        },
+        "generatedKeyId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": ["paid"]
+        },
+        "periodStartIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "periodEndIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "paymentGateway": {
+          "type": "string",
+          "enum": ["stripe", "pix_manual", "pix_receipt_auto", "card_direct"]
+        },
+        "stripePaymentIntentId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "stripeSubscriptionId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "stripeCustomerId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "receiptUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "invoiceId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "invoiceNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "hostedInvoiceUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "invoicePdf": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 512
+        },
+        "taxAmountCents": {
+          "type": "number"
+        },
+        "receiptFileName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 180
+        },
+        "receiptTransactionDateIso": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "receiptTransactionDateLabel": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "receiptAutoVerified": {
+          "type": "boolean"
+        },
+        "receiptVerificationSummary": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "provisional24hAccess": {
+          "type": "boolean"
+        },
+        "developerReviewStatus": {
+          "type": "string",
+          "enum": ["pending_review", "approved", "blocked"]
+        },
+        "developerReviewedAtIso": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "developerReviewNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        }
+      },
+      "required": [
+        "payerUid",
+        "payerEmail",
+        "adminCode",
+        "schoolName",
+        "amountCents",
+        "paymentMethod",
+        "recurringEnabled",
+        "cardBrand",
+        "cardHolder",
+        "cardExpiry",
+        "cardLast4",
+        "pixKeyUsed",
+        "txId",
+        "bankConfirmationCode",
+        "generatedKeyId",
+        "status",
+        "periodStartIso",
+        "periodEndIso",
+        "createdAt"
+      ]
+    },
+    "IssuedAccessKey": {
+      "title": "IssuedAccessKey",
+      "description": "Registry of generated access keys (manual developer keys or auto-generated upon admin payment & bank confirmation) with block/expiration control.",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "keyPreview": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "keyHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["developer_manual", "auto_payment_registration", "auto_payment_renewal"]
+        },
+        "adminCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "adminEmail": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "paymentId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "bankConfirmationCode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 48
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "expired", "blocked_non_payment", "revoked"]
+        },
+        "blockedReason": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "expiresAtIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "keyPreview",
+        "keyHash",
+        "source",
+        "adminCode",
+        "adminEmail",
+        "schoolName",
+        "paymentId",
+        "bankConfirmationCode",
+        "status",
+        "blockedReason",
+        "expiresAtIso",
+        "createdByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SystemAdminInvite": {
+      "title": "SystemAdminInvite",
+      "description": "Developer-issued activation key (valid 30 days) permitting a school administrator to register and log in.",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "consumed"
+          ],
+          "description": "Whether the developer key is awaiting registration or already redeemed."
+        },
+        "schoolNameHint": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "inviteKeyPreview": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64,
+          "description": "Unmasked invite access key visible to the developer."
+        },
+        "inviteKeyHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hex digest of the developer-generated admin access key."
+        },
+        "allowedEmailHash": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64,
+          "description": "Optional SHA-256 hash of restricted administrator email, or empty string if unrestricted."
+        },
+        "defaultAdminCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Suggested administrator ID issued by the developer."
+        },
+        "expiresAtIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40,
+          "description": "30-day expiration ISO timestamp for the invite key."
+        },
+        "issuedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the developer who generated the key."
+        },
+        "consumedByUid": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the administrator who redeemed the key."
+        },
+        "consumedSchoolId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "description": "School ID registered using this invite key."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "status",
+        "inviteKeyHash",
+        "allowedEmailHash",
+        "defaultAdminCode",
+        "expiresAtIso",
+        "issuedByUid",
+        "consumedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SystemAdminLock": {
+      "title": "SystemAdminLock",
+      "description": "Singleton lock enforcing that only one administrator can be registered and authenticated in EduRadar.",
+      "type": "object",
+      "properties": {
+        "configured": {
+          "type": "boolean",
+          "description": "True once the single administrator has been registered."
+        },
+        "primaryAdminUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the sole administrator."
+        },
+        "adminCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Institutional ID assigned to the single administrator."
+        },
+        "accessKeyHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hex digest of the administrator access key."
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Institutional school name."
+        },
+        "licenseExpiresAtIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40,
+          "description": "30-day license expiration ISO timestamp."
+        },
+        "recurringCreditEnabled": {
+          "type": "boolean",
+          "description": "Whether monthly automatic recurring billing on credit card is enabled."
+        },
+        "lastPaymentMethod": {
+          "type": "string",
+          "enum": ["initial_key", "credit_card", "credit_recurring", "debit_card", "pix", "stripe_card", "stripe_subscription"]
+        },
+        "lastPaymentDateIso": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "lastPaymentId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "keyBlocked": {
+          "type": "boolean",
+          "description": "True when the developer blocked the administrator key due to non-payment."
+        },
+        "blockedReason": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "configured",
+        "primaryAdminUid",
+        "adminCode",
+        "accessKeyHash",
+        "schoolName",
+        "licenseExpiresAtIso",
+        "recurringCreditEnabled",
+        "lastPaymentMethod",
+        "lastPaymentDateIso",
+        "lastPaymentId",
+        "keyBlocked",
+        "blockedReason",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Single administrator user authorized to manage operators and all EduRadar modules.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the administrator."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Verified administrator email address."
+        },
+        "adminCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Institutional ID of the administrator."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Full name of the school administrator."
+        },
+        "roleTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Institutional role title (e.g. Diretor Escolar)."
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the admin who granted access."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "adminCode",
+        "displayName",
+        "roleTitle",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Operator": {
+      "title": "Operator",
+      "description": "School operator registered by the administrator with email, operatorCode ID, accessKeyHash, and scoped module permissions.",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Full name of the operator."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Lowercase Google account email used for operator sign-in."
+        },
+        "operatorCode": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique operator ID assigned by the administrator."
+        },
+        "accessKeyHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hex digest of the operator access key assigned by the administrator."
+        },
+        "accessKeyPlain": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64,
+          "description": "Operator access key stored for unmasked developer & school admin visibility."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24,
+          "description": "Optional institutional contact phone."
+        },
+        "roleCategory": {
+          "type": "string",
+          "enum": [
+            "professor",
+            "orientador",
+            "assistente_social",
+            "secretaria",
+            "coordenador"
+          ],
+          "description": "Functional operator category."
+        },
+        "roleTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Human-readable role title."
+        },
+        "allowedModules": {
+          "type": "array",
+          "description": "List of EduRadar module IDs accessible to this operator."
+        },
+        "assignedClassIds": {
+          "type": "array",
+          "description": "Classroom IDs assigned to this operator."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the operator account is active."
+        },
+        "linkedUid": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "description": "Firebase Auth UID linked upon operator login."
+        },
+        "lastLoginAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp of last operator login."
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the administrator who created this operator."
+        },
+        "createdByEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Email of the administrator who created this operator."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "schoolId",
+        "name",
+        "email",
+        "operatorCode",
+        "accessKeyHash",
+        "phone",
+        "roleCategory",
+        "roleTitle",
+        "allowedModules",
+        "assignedClassIds",
+        "active",
+        "linkedUid",
+        "createdBy",
+        "createdByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OperatorAuditLog": {
+      "title": "OperatorAuditLog",
+      "description": "Immutable audit trail of admin registration, operator registrations, updates, and sign-ins.",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "developer_invite_created",
+            "developer_admin_reset",
+            "developer_billing_updated",
+            "developer_key_blocked",
+            "developer_key_unblocked",
+            "developer_expiration_updated",
+            "developer_school_created",
+            "developer_school_updated",
+            "developer_school_deleted",
+            "payment_default_blocked",
+            "license_renewed",
+            "admin_registered",
+            "operator_created",
+            "operator_updated",
+            "operator_toggled",
+            "operator_deleted",
+            "operator_login",
+            "admin_login",
+            "admin_password_updated",
+            "school_calendar_updated",
+            "school_roster_updated",
+            "school_settings_updated"
+          ],
+          "description": "Action recorded in the audit log."
+        },
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the user performing the action."
+        },
+        "actorEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Email of the user performing the action."
+        },
+        "targetOperatorId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128,
+          "description": "Target operator document ID if applicable."
+        },
+        "targetEmail": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160,
+          "description": "Target operator email if applicable."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300,
+          "description": "Concise human-readable description of the event."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "action",
+        "actorUid",
+        "actorEmail",
+        "targetOperatorId",
+        "targetEmail",
+        "summary",
+        "createdAt"
+      ]
+    },
+    "ClassroomQrSession": {
+      "title": "ClassroomQrSession",
+      "description": "Classroom QR code attendance session created by a teacher or administrator.",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Classroom identifier."
+        },
+        "className": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Human-readable classroom name."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Attendance date in YYYY-MM-DD format."
+        },
+        "period": {
+          "type": "number",
+          "description": "Class period number (0 for daily roll call)."
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80,
+          "description": "Optional subject name."
+        },
+        "token": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Security token embedded in the classroom QR payload."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the QR code session is currently accepting scans."
+        },
+        "expiresAtIso": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40,
+          "description": "Expiration ISO timestamp string."
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the creator."
+        },
+        "createdByEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Verified email of the creator."
+        },
+        "createdByName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Display name of the teacher or admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "schoolId",
+        "classId",
+        "className",
+        "date",
+        "period",
+        "subject",
+        "token",
+        "active",
+        "expiresAtIso",
+        "createdByUid",
+        "createdByEmail",
+        "createdByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QrAttendanceCheckin": {
+      "title": "QrAttendanceCheckin",
+      "description": "Student presence check-in logged via classroom or badge QR code scan.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent QR session document ID."
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Classroom identifier."
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Student identifier."
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Full student name."
+        },
+        "studentRa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Student academic registration number (RA)."
+        },
+        "scannedByMode": {
+          "type": "string",
+          "enum": [
+            "camera_scan",
+            "student_self_checkin",
+            "teacher_scan"
+          ],
+          "description": "How the QR code check-in was captured."
+        },
+        "recordedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of authenticated user recording the scan."
+        },
+        "recordedByEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Email of authenticated user recording the scan."
+        },
+        "checkedInAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the QR scan check-in."
+        }
+      },
+      "required": [
+        "sessionId",
+        "classId",
+        "studentId",
+        "studentName",
+        "studentRa",
+        "scannedByMode",
+        "recordedByUid",
+        "recordedByEmail",
+        "checkedInAt"
+      ]
+    },
+    "SchoolCalendar": {
+      "title": "SchoolCalendar",
+      "description": "Per-school academic calendar storing semesters, regular weekly school days, extra make-up school days, and holidays/recesses for accurate attendance calculation.",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "School tenant identifier."
+        },
+        "academicYear": {
+          "type": "number",
+          "description": "Academic year (e.g., 2026)."
+        },
+        "semesters": {
+          "type": "array",
+          "description": "Configured school semesters or academic terms.",
+          "items": {
+            "type": "object"
+          }
+        },
+        "weeklySchoolDays": {
+          "type": "array",
+          "description": "Day-of-week indices (0-6) treated as regular school days.",
+          "items": {
+            "type": "number"
+          }
+        },
+        "extraSchoolDays": {
+          "type": "array",
+          "description": "Extra make-up school day dates (YYYY-MM-DD).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "holidays": {
+          "type": "array",
+          "description": "Registered holidays, recesses, and non-school pedagogical days.",
+          "items": {
+            "type": "object"
+          }
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the administrator who last updated the calendar."
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "Email of the administrator who last updated the calendar."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "schoolId",
+        "academicYear",
+        "semesters",
+        "weeklySchoolDays",
+        "extraSchoolDays",
+        "holidays",
+        "updatedByUid",
+        "updatedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SchoolCalendarReminders": {
+      "title": "SchoolCalendarReminders",
+      "description": "Per-school automated email and push reminder rules for teachers covering attendance clock-in (registro de ponto) and academic term end dates (encerramento de bimestres), plus bounded dispatch history.",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Master switch enabling automated reminder evaluation."
+        },
+        "rules": {
+          "type": "array",
+          "description": "Bounded list (max 20) of teacher reminder rules for attendance clock and term end alerts.",
+          "items": {
+            "type": "object"
+          }
+        },
+        "recentDispatches": {
+          "type": "array",
+          "description": "Bounded log (max 30) of recent manual or scheduled reminder dispatches.",
+          "items": {
+            "type": "object"
+          }
+        },
+        "emailDispatchPolicy": {
+          "type": "object",
+          "description": "School-level SMTP automated email dispatch time windows, timezone, holiday respect toggle, and institutional sender/reply-to settings."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "schoolId",
+        "enabled",
+        "rules",
+        "recentDispatches",
+        "updatedByUid",
+        "updatedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SchoolRemunerationTemplates": {
+      "title": "SchoolRemunerationTemplates",
+      "description": "Customizable email templates per school using dynamic placeholders ({{professor_nome}}, {{turma_nome}}, {{periodo_letivo}}) for automated pedagogical remuneration dispatches.",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "autoDispatchEnabled": {
+          "type": "boolean",
+          "description": "Master switch for automated pedagogical remuneration email dispatches."
+        },
+        "templates": {
+          "type": "array",
+          "description": "Bounded list (max 20) of customizable email templates with placeholder variables.",
+          "items": {
+            "type": "object"
+          }
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "schoolId",
+        "autoDispatchEnabled",
+        "templates",
+        "updatedByUid",
+        "updatedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SchoolClassroom": {
+      "title": "SchoolClassroom",
+      "description": "Classroom / grade section registered by a school administrator (EF I, EF II, EM, rooms A-H).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "grade": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "stage": { "type": "string", "enum": ["ef1", "ef2", "em"] },
+        "room": { "type": "string", "minLength": 0, "maxLength": 8 },
+        "shift": { "type": "string", "enum": ["Matutino", "Vespertino", "Noturno", "Integral"] },
+        "totalStudents": { "type": "number" },
+        "currentAttendanceRate": { "type": "number" },
+        "leadTeacher": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "mode": { "type": "string", "enum": ["daily", "period"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "schoolId",
+        "name",
+        "grade",
+        "stage",
+        "room",
+        "shift",
+        "totalStudents",
+        "currentAttendanceRate",
+        "leadTeacher",
+        "mode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SchoolStudent": {
+      "title": "SchoolStudent",
+      "description": "Student enrolled in a school classroom, registered manually or imported from PDF.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "ra": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "grade": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "birthDate": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "guardianName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "guardianRelationship": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "guardianPhone": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "guardianSecondaryName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "guardianSecondaryPhone": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "whatsappOptIn": { "type": "boolean" },
+        "preferredNotificationChannel": { "type": "string", "enum": ["whatsapp", "sms", "whatsapp_and_sms"] },
+        "address": { "type": "object" },
+        "academicAverage": { "type": "number" },
+        "consecutiveAbsences": { "type": "number" },
+        "monthlyAbsences": { "type": "number" },
+        "totalAbsences": { "type": "number" },
+        "totalDays": { "type": "number" },
+        "attendanceRate": { "type": "number" },
+        "alertLevel": { "type": "string", "enum": ["green", "yellow", "orange", "red"] },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "dropoutProbability": { "type": "number" },
+        "ageDistortion": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "schoolId",
+        "name",
+        "ra",
+        "classId",
+        "grade",
+        "birthDate",
+        "guardianName",
+        "guardianRelationship",
+        "guardianPhone",
+        "address",
+        "academicAverage",
+        "consecutiveAbsences",
+        "monthlyAbsences",
+        "totalAbsences",
+        "totalDays",
+        "attendanceRate",
+        "alertLevel",
+        "dropoutProbability",
+        "ageDistortion",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SchoolAttendanceSession": {
+      "title": "SchoolAttendanceSession",
+      "description": "Persisted classroom attendance roll-call session per class, date, and period.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 10, "maxLength": 10 },
+        "period": { "type": "number" },
+        "subject": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "recordedBy": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "recordedByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recordedByEmail": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "isMakeUpDay": { "type": "boolean" },
+        "records": { "type": "array", "items": { "type": "object" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "schoolId",
+        "classId",
+        "date",
+        "period",
+        "subject",
+        "recordedBy",
+        "recordedByUid",
+        "recordedByEmail",
+        "isMakeUpDay",
+        "records",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SchoolRosterMeta": {
+      "title": "SchoolRosterMeta",
+      "description": "Tracks whether a school has initialized its custom classroom & student roster.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customized": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedByEmail": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "customized", "updatedByUid", "updatedByEmail", "updatedAt"]
+    },
+    "SchoolAttendancePolicy": {
+      "title": "SchoolAttendancePolicy",
+      "description": "Per-school configurable minimum acceptable attendance rate (%) before triggering dropout risk alerts.",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "minAttendanceRate": {
+          "type": "number",
+          "description": "Minimum acceptable attendance percentage (50 to 95) before triggering critical red dropout alert."
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "schoolId",
+        "minAttendanceRate",
+        "updatedByUid",
+        "updatedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SchoolReportBranding": {
+      "title": "SchoolReportBranding",
+      "description": "Per-school official letterhead (logo or timbre banner), institutional contact details, and 3 signatory names (Director, Vice-Director, Coordinator) for PDF reports.",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "headerMode": {
+          "type": "string",
+          "enum": ["logo_and_data", "timbre_banner"]
+        },
+        "logoDataUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 350000
+        },
+        "schoolName": { "type": "string", "minLength": 0, "maxLength": 140 },
+        "maintainerOrg": { "type": "string", "minLength": 0, "maxLength": 140 },
+        "cnpjOrInep": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "address": { "type": "string", "minLength": 0, "maxLength": 180 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "contactEmail": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "directorName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "viceDirectorName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "coordinatorName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "schoolId",
+        "headerMode",
+        "logoDataUrl",
+        "schoolName",
+        "maintainerOrg",
+        "cnpjOrInep",
+        "address",
+        "phone",
+        "contactEmail",
+        "directorName",
+        "viceDirectorName",
+        "coordinatorName",
+        "updatedByUid",
+        "updatedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SchoolWhatsAppChannel": {
+      "title": "SchoolWhatsAppChannel",
+      "description": "Per-school WhatsApp connection channel configuration (WhatsApp Web mobile mirroring or Official Business Cloud API metadata) and active communication agent profile.",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "connectionMode": {
+          "type": "string",
+          "enum": ["whatsapp_web_mirror", "official_business_api"]
+        },
+        "mirrorPhone": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "mirrorDeviceName": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "mirrorSessionStatus": {
+          "type": "string",
+          "enum": ["connected", "awaiting_qr", "disconnected"]
+        },
+        "mirrorConnectedAtIso": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "businessVerifiedName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "businessPhoneNumber": { "type": "string", "minLength": 0, "maxLength": 32 },
+        "businessPhoneNumberId": { "type": "string", "minLength": 0, "maxLength": 64 },
+        "wabaId": { "type": "string", "minLength": 0, "maxLength": 64 },
+        "apiVersion": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "activeAgentName": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "activeAgentRole": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "schoolId",
+        "connectionMode",
+        "mirrorPhone",
+        "mirrorDeviceName",
+        "mirrorSessionStatus",
+        "mirrorConnectedAtIso",
+        "businessVerifiedName",
+        "businessPhoneNumber",
+        "businessPhoneNumberId",
+        "wabaId",
+        "apiVersion",
+        "activeAgentName",
+        "activeAgentRole",
+        "updatedByUid",
+        "updatedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BuscaRecurringTask": {
+      "title": "BuscaRecurringTask",
+      "description": "Recurring reevaluation reminder and execution history for Busca Ativa student risk cases.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "caseId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "grade": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "instructions": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "intervalDays": { "type": "number" },
+        "nextDueAtIso": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "lastExecutedAtIso": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "lastNotifiedDueIso": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "createdAtIso": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "updatedAtIso": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "createdBy": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "createdByUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "assignedTo": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "priority": { "type": "string", "enum": ["critical", "high", "medium"] },
+        "status": { "type": "string", "enum": ["active", "paused", "completed", "cancelled"] },
+        "notifyPush": { "type": "boolean" },
+        "completedCycles": { "type": "number" },
+        "maxCycles": { "type": "number" },
+        "executions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "schoolId",
+        "caseId",
+        "studentId",
+        "studentName",
+        "grade",
+        "title",
+        "instructions",
+        "intervalDays",
+        "nextDueAtIso",
+        "createdAtIso",
+        "updatedAtIso",
+        "createdBy",
+        "createdByUid",
+        "assignedTo",
+        "priority",
+        "status",
+        "notifyPush",
+        "completedCycles",
+        "executions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SchoolCloudSyncPolicy": {
+      "title": "SchoolCloudSyncPolicy",
+      "description": "Per-school administrator policy configuring automatic cloud-to-local synchronization intervals (15m to 24h) and optional automated local backup snapshots.",
+      "type": "object",
+      "properties": {
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "enabled": { "type": "boolean" },
+        "intervalMinutes": { "type": "number" },
+        "reconcileLocalFromCloud": { "type": "boolean" },
+        "autoLocalBackupDownload": { "type": "boolean" },
+        "autoBackupFormat": {
+          "type": "string",
+          "enum": ["json", "csv"]
+        },
+        "autoBackupCsvDataset": {
+          "type": "string",
+          "enum": [
+            "consolidated",
+            "students",
+            "classrooms",
+            "attendanceLogs",
+            "buscaCases",
+            "buscaRecurringTasks"
+          ]
+        },
+        "includeLogsAndComms": { "type": "boolean" },
+        "lastSyncedAtIso": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "nextSyncAtIso": { "type": "string", "minLength": 0, "maxLength": 40 },
+        "lastSyncStatus": {
+          "type": "string",
+          "enum": ["idle", "success", "error"]
+        },
+        "lastSyncSummary": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "schoolId",
+        "enabled",
+        "intervalMinutes",
+        "reconcileLocalFromCloud",
+        "autoLocalBackupDownload",
+        "autoBackupFormat",
+        "autoBackupCsvDataset",
+        "includeLogsAndComms",
+        "lastSyncedAtIso",
+        "nextSyncAtIso",
+        "lastSyncStatus",
+        "lastSyncSummary",
+        "updatedByUid",
+        "updatedByEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUniqueClaim": {
+      "title": "AdminUniqueClaim",
+      "description": "Zero-PII SHA-256 hash lock guaranteeing global uniqueness of an administrator ID (adminCode) or administrator email across distinct administrator accounts.",
+      "type": "object",
+      "properties": {
+        "claimHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hex digest of normalized adminCode or adminEmail."
+        },
+        "claimType": {
+          "type": "string",
+          "enum": ["admin_code", "admin_email"]
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "claimHash",
+        "claimType",
+        "ownerUid",
+        "schoolId",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/systemConfig/developerSecret": {
+      "schema": {
+        "$ref": "#/entities/SystemDeveloperSecret"
+      },
+      "description": "Private developer access key hash protecting the hidden developer console (developer-only)."
+    },
+    "/systemConfig/billingConfig": {
+      "schema": {
+        "$ref": "#/entities/SystemBillingConfig"
+      },
+      "description": "Developer-only master PIX key and monthly subscription configuration."
+    },
+    "/publicConfig/billingPlan": {
+      "schema": {
+        "$ref": "#/entities/SystemPublicPlan"
+      },
+      "description": "Public non-PII monthly fee and expiration days configured in the developer panel."
+    },
+    "/billingCheckout/pix": {
+      "schema": {
+        "$ref": "#/entities/SystemBillingConfig"
+      },
+      "description": "Checkout PIX payment metadata readable only by verified admin during registration/renewal."
+    },
+    "/billingPayments/{paymentId}": {
+      "schema": {
+        "$ref": "#/entities/BillingPayment"
+      },
+      "description": "Immutable monthly renewal and registration payments (Credit, Recurring Credit, Debit, PIX)."
+    },
+    "/issuedAccessKeys/{keyId}": {
+      "schema": {
+        "$ref": "#/entities/IssuedAccessKey"
+      },
+      "description": "Developer-managed registry of generated access keys with expiration and non-payment block control."
+    },
+    "/schools/{schoolId}": {
+      "schema": {
+        "$ref": "#/entities/School"
+      },
+      "description": "Multi-school institutional records, admin ownership, license status, and operational KPIs."
+    },
+    "/schools/{schoolId}/members/{memberUid}": {
+      "schema": {
+        "$ref": "#/entities/SchoolMember"
+      },
+      "description": "Verified school membership registry linking active operators to their schoolId."
+    },
+    "/schools/{schoolId}/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/SchoolCalendar"
+      },
+      "description": "Per-school configuration documents including academic calendar (calendar), automated teacher calendar reminders (calendarReminders), customizable pedagogical remuneration email templates (remunerationTemplates), roster initialization state (rosterMeta), minimum attendance alert policy (attendancePolicy), PDF letterhead/signatures (reportBranding), WhatsApp channel/agent settings (whatsappChannel), and automatic cloud sync & backup policy (cloudSyncPolicy)."
+    },
+    "/schools/{schoolId}/classrooms/{classroomId}": {
+      "schema": {
+        "$ref": "#/entities/SchoolClassroom"
+      },
+      "description": "School-specific classrooms (EF I, EF II, EM, parallel rooms A-H) managed by the school administrator."
+    },
+    "/schools/{schoolId}/students/{studentId}": {
+      "schema": {
+        "$ref": "#/entities/SchoolStudent"
+      },
+      "description": "School-specific students managed by the school administrator and visible to school operators."
+    },
+    "/schools/{schoolId}/attendanceSessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/SchoolAttendanceSession"
+      },
+      "description": "School-scoped daily or per-period roll-call attendance records."
+    },
+    "/schools/{schoolId}/buscaRecurringTasks/{taskId}": {
+      "schema": {
+        "$ref": "#/entities/BuscaRecurringTask"
+      },
+      "description": "School-scoped recurring Busca Ativa reevaluation tasks and execution logs managed by administrators and school operators."
+    },
+    "/adminInvites/{inviteId}": {
+      "schema": {
+        "$ref": "#/entities/SystemAdminInvite"
+      },
+      "description": "Developer-generated activation keys authorizing school administrator onboarding."
+    },
+    "/adminRegistry/lock": {
+      "schema": {
+        "$ref": "#/entities/SystemAdminLock"
+      },
+      "description": "Legacy single-school registry preserved for backward-compatible migration into /schools/{schoolId}."
+    },
+    "/admins/{userId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Registry of school administrators linked to their respective schoolId."
+    },
+    "/operators/{operatorId}": {
+      "schema": {
+        "$ref": "#/entities/Operator"
+      },
+      "description": "Operators registered by administrators, scoped by email and allowedModules."
+    },
+    "/operatorAuditLogs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/OperatorAuditLog"
+      },
+      "description": "Audit log of administrative and operator access events."
+    },
+    "/qrSessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/ClassroomQrSession"
+      },
+      "description": "Active and historical classroom QR code sessions for fast camera check-in."
+    },
+    "/qrSessions/{sessionId}/checkins/{checkinId}": {
+      "schema": {
+        "$ref": "#/entities/QrAttendanceCheckin"
+      },
+      "description": "Immutable student attendance check-ins captured under a classroom QR session."
+    },
+    "/adminCodeClaims/{claimHash}": {
+      "schema": {
+        "$ref": "#/entities/AdminUniqueClaim"
+      },
+      "description": "Zero-PII atomic uniqueness registry preventing duplicate administrator IDs across different admin accounts."
+    },
+    "/adminEmailClaims/{claimHash}": {
+      "schema": {
+        "$ref": "#/entities/AdminUniqueClaim"
+      },
+      "description": "Zero-PII atomic uniqueness registry preventing duplicate administrator emails across different admin accounts."
+    }
+  }
+}

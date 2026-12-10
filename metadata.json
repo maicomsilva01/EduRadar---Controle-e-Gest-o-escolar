@@ -1,0 +1,6 @@
+{
+  "name": "EduRadar - Gestão de Frequência e Busca Ativa Escolar",
+  "description": "Plataforma integrada de chamada rápida, motor preditivo de semáforo de evasão escolar, CRM de Busca Ativa com geolocalização e relatórios legais para Conselho Tutelar/FICAI.",
+  "requestFramePermissions": ["geolocation", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
